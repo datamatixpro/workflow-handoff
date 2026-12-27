@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "workflow-handoff"
+version = "0.1.0"
+description = "Human-in-the-loop approval queue, SQLite durable state checkpointing, SLA escalation engine, and HMAC-signed webhook dispatcher for enterprise agentic workflows."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Datamatix.pro Engineering", email = "info@datamatix.pro"},
+]
+keywords = ["ai-agents", "human-in-the-loop", "hitl", "workflow", "checkpointing", "approvals", "escalation"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=7.4",
+]
+
+[project.scripts]
+workflow-handoff = "workflow_handoff.cli:main"
+
+[project.urls]
+Homepage = "https://datamatix.pro"
+Repository = "https://github.com/datamatixpro/workflow-handoff"
+Issues = "https://github.com/datamatixpro/workflow-handoff/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
